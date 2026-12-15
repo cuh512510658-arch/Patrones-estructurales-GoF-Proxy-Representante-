@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="diamond" markerWidth="12" markerHeight="12" refX="2" refY="6" orient="auto"><path d="M2,6 L10,1 L10,11 z" fill="#475569"/></marker></defs>
+<rect width="1000" height="650" fill="#f8fafc"/>
+<text x="500" y="42" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#172554">Patrón Proxy — Diagrama de clases</text>
+<!-- interface -->
+<rect x="390" y="85" width="220" height="115" rx="8" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+<text x="500" y="110" text-anchor="middle" font-family="Arial" font-size="14" fill="#3730a3">&lt;&lt;interface&gt;&gt;</text>
+<text x="500" y="137" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#172554">Documento</text>
+<line x1="390" y1="150" x2="610" y2="150" stroke="#4338ca"/>
+<text x="410" y="177" font-family="Arial" font-size="15" fill="#172554">+ mostrar(usuario)</text>
+<!-- proxy -->
+<rect x="130" y="300" width="330" height="245" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="295" y="335" text-anchor="middle" font-family="Arial" font-size="21" font-weight="bold" fill="#14532d">DocumentoProxy</text>
+<line x1="130" y1="350" x2="460" y2="350" stroke="#15803d"/>
+<text x="150" y="380" font-family="Arial" font-size="15" fill="#14532d">- nombre: String</text>
+<text x="150" y="405" font-family="Arial" font-size="15" fill="#14532d">- usuarioAutorizado: String</text>
+<text x="150" y="430" font-family="Arial" font-size="15" fill="#14532d">- documentoReal: DocumentoReal</text>
+<line x1="130" y1="448" x2="460" y2="448" stroke="#15803d"/>
+<text x="150" y="478" font-family="Arial" font-size="15" fill="#14532d">+ mostrar(usuario)</text>
+<text x="150" y="505" font-family="Arial" font-size="15" fill="#14532d">- tienePermiso(usuario)</text>
+<!-- real -->
+<rect x="590" y="300" width="300" height="205" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="740" y="335" text-anchor="middle" font-family="Arial" font-size="21" font-weight="bold" fill="#7c2d12">DocumentoReal</text>
+<line x1="590" y1="350" x2="890" y2="350" stroke="#c2410c"/>
+<text x="610" y="382" font-family="Arial" font-size="15" fill="#7c2d12">- nombre: String</text>
+<line x1="590" y1="400" x2="890" y2="400" stroke="#c2410c"/>
+<text x="610" y="430" font-family="Arial" font-size="15" fill="#7c2d12">+ DocumentoReal(nombre)</text>
+<text x="610" y="462" font-family="Arial" font-size="15" fill="#7c2d12">+ mostrar(usuario)</text>
+<!-- client -->
+<rect x="365" y="570" width="270" height="58" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="500" y="605" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#334155">AplicacionProxy (cliente)</text>
+<!-- realization lines -->
+<path d="M295 300 L295 240 L450 240 L450 200" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M740 300 L740 240 L550 240 L550 200" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="280" y="225" font-family="Arial" font-size="13" fill="#475569">implementa</text>
+<text x="650" y="225" font-family="Arial" font-size="13" fill="#475569">implementa</text>
+<!-- composition -->
+<path d="M460 410 L530 410 L590 410" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#diamond)"/>
+<text x="510" y="395" font-family="Arial" font-size="13" fill="#475569">crea / delega</text>
+<!-- client dependency -->
+<path d="M500 570 L500 550 L295 550 L295 545" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="395" y="565" font-family="Arial" font-size="13" fill="#475569">usa interfaz</text>
+</svg>
